@@ -1,0 +1,15 @@
+# Git data, local configuration (it holds passwords) and anything the image
+# builds for itself
+**/.git
+.github
+config.yaml
+config.docker.yaml
+node_modules
+.venv
+static/build
+log
+run
+tmp
+**/__pycache__
+.cache
+.DS_Store
