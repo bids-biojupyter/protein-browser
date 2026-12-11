@@ -1,0 +1,8 @@
+# Copy to config.docker.yaml (which git ignores) and set the password.
+# docker-compose.yaml mounts it into the app container as config.yaml.
+database:
+  host: db
+  # Same value as the DB_PASSWORD environment variable.
+  # Letters and digits only: characters such as @ : / break the database address.
+  password: CHANGE_ME
+  admin_user: template_app

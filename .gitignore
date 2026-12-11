@@ -14,3 +14,4 @@ node_modules/
 *.pyc
 *.dirlock
 config.yaml
+config.docker.yaml

@@ -1,6 +1,6 @@
-# Baselayer Template App
+# CXT Discovery: Protein Browser Application
 
-This template application shows how to leverage Cesium's BaseLayer to
+The app is derived from the base layer template application that shows how to leverage Cesium's BaseLayer to
 get a batteries-included web application. It includes:
 
 - A Tornado-based Python web application that can be customized to your liking
@@ -15,7 +15,7 @@ get a batteries-included web application. It includes:
 
 Clone this repository:
 
-`git clone --recursive https://github.com/cesium-ml/baselayer_template_app`
+`git clone --recursive https://github.com/bids-biojupyter/protein-browser.git`
 
 Initialize the postgres database:
 
@@ -41,6 +41,20 @@ To add another page, add a route in `template_app/app_server.py` and a case in `
 The browser downloads models directly from AlphaFold DB: nothing is cached, the model
 version is whatever AlphaFold DB serves that day, and that service sees which proteins are viewed.
 
-## Documentation
+## Running with Docker
+
+To run the app and a Postgres database in containers:
+
+```
+cp config.docker.yaml.example config.docker.yaml   # set a password in it
+export DB_PASSWORD=<the same password>
+docker compose up --build
+```
+
+The app is then at `http://localhost:5000`. Use letters and digits only in
+the password. If port 5000 is taken (on macOS, by AirPlay Receiver), run
+`export APP_PORT=5050` first and use that port instead.
+
+## Additional documentation on baselayer
 
 Please refer to http://cesium-ml.org/baselayer/

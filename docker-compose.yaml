@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: template_app
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD to the password in config.docker.yaml}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "template_app"]
+      interval: 5s
+
+  app:
+    build: .
+    ports: ["127.0.0.1:${APP_PORT:-5000}:5000"]
+    volumes: ["./config.docker.yaml:/app/config.yaml:ro"]
+    depends_on:
+      db: { condition: service_healthy }
