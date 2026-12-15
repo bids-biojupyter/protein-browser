@@ -8,3 +8,11 @@ updates:
     cooldown:
       default-days: 14
     open-pull-requests-limit: 10
+  - package-ecosystem: uv
+    directory: "/"
+    schedule:
+      interval: "cron"
+      cronjob: "0 1 15 * *" # 1am on 15th of each month
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 10
