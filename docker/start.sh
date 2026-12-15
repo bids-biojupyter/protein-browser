@@ -3,7 +3,7 @@
 # Needs the app configuration at /app/config.yaml.
 set -e
 
-export PYTHONPATH=$PWD
+export PYTHONPATH=.
 export PYTHONUNBUFFERED=1
 
 make db_init
