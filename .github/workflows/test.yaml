@@ -9,7 +9,7 @@ on:
 jobs:
   test:
     name: Test Template App
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
 
     services:
       postgres:
