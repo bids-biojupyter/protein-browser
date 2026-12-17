@@ -55,6 +55,16 @@ The app is then at `http://localhost:5000`. Use letters and digits only in
 the password. If port 5000 is taken (on macOS, by AirPlay Receiver), run
 `export APP_PORT=5050` first and use that port instead.
 
+## Checking the workflows
+
+The GitHub Actions workflows are checked with [zizmor](https://docs.zizmor.sh), a security linter.
+It runs as a pre-commit hook, on each commit and in CI. To run it by hand:
+
+```
+uvx zizmor .github
+pre-commit run zizmor --all-files
+```
+
 ## Additional documentation on baselayer
 
 Please refer to http://cesium-ml.org/baselayer/
